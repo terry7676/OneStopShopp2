@@ -14,3 +14,19 @@
     animation: titleShine 7s linear infinite;
   }
 }
+
+#blast-from-the-past {
+  scroll-margin-top: 15rem;
+  text-wrap: balance;
+}
+
+#blast-from-the-past img {
+  height: auto;
+}
+
+/* Center a final unpaired book when the grid fits fewer than three covers. */
+@media (max-width: 517px) {
+  .book-grid > .book-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
