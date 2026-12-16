@@ -74,3 +74,9 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@media (max-width: 768px) {
+  .navbar { padding-inline: 14px; }
+  .navbar nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; }
+  .navbar nav a { margin-left: 0; }
+}
