@@ -23,3 +23,20 @@
   72% { stroke-dashoffset:0; stroke-opacity:1; fill-opacity:0; }
   100% { stroke-dashoffset:0; stroke-opacity:.78; fill-opacity:1; }
 }
+
+.headline-motion-toggle:not([hidden]) {
+  display: inline-block;
+  margin-top: .75rem;
+  padding: .25rem .125rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .headline-motion-toggle { display: none; }
+}

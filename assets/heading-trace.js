@@ -2,7 +2,27 @@
   const wrapper = document.querySelector('.heading-trace');
   const heading = wrapper?.querySelector('h1');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!heading || motion.matches) return;
+  if (!heading) return;
+  const HOLD_MS = 5000;
+  let visible = !('IntersectionObserver' in window);
+  let paused = false;
+  let timer;
+  let active;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'headline-motion-toggle';
+  toggle.textContent = 'Pause headline animation';
+  const actions = wrapper.parentElement.querySelector('.hero-buttons');
+  (actions || wrapper).after(toggle);
+  const eligible = () => visible && !document.hidden && !motion.matches && !paused;
+  const stop = () => {
+    window.clearTimeout(timer);
+    active?.();
+  };
+  const schedule = (delay = HOLD_MS) => {
+    window.clearTimeout(timer);
+    if (eligible()) timer = window.setTimeout(play, delay);
+  };
   const ns = 'http://www.w3.org/2000/svg';
   const make = (tag, attrs = {}) => {
     const el = document.createElementNS(ns, tag);
@@ -10,7 +30,7 @@
     return el;
   };
   const play = () => {
-    if (motion.matches) return;
+    if (!eligible() || active) return;
     const node = heading.firstChild;
     if (node?.nodeType !== Node.TEXT_NODE) return;
     const box = heading.getBoundingClientRect();
@@ -72,21 +92,45 @@
     const clear = () => {
       svg.remove();
       wrapper.classList.remove('is-inking', 'is-resolving');
-      window.removeEventListener('resize', clear);
-      motion.removeEventListener?.('change', clear);
+      active = undefined;
     };
-    window.addEventListener('resize', clear, { once:true });
-    motion.addEventListener?.('change', clear, { once:true });
-    window.setTimeout(() => {
+    active = clear;
+    timer = window.setTimeout(() => {
       if (!svg.isConnected) return;
       wrapper.classList.add('is-resolving');
-      window.setTimeout(clear, 380);
+      timer = window.setTimeout(() => {
+        clear();
+        schedule();
+      }, 380);
     }, 820 + 19 * (count - 1));
   };
-  if (!('IntersectionObserver' in window)) { play(); return; }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? 'Play headline animation' : 'Pause headline animation';
+    if (paused) stop();
+    else if (eligible()) play();
+  });
+  const sync = () => {
+    toggle.hidden = motion.matches;
+    if (eligible()) schedule();
+    else stop();
+  };
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener?.('change', sync);
+  window.addEventListener('resize', () => {
+    stop();
+    schedule();
+  });
+  toggle.hidden = motion.matches;
+
+  if (visible) { play(); return; }
+  let entered = false;
   const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
+    visible = entry.isIntersecting && entry.intersectionRatio >= .1;
+    if (!visible) { stop(); return; }
+    if (entered) { schedule(); return; }
+    entered = true;
     play();
   }, { threshold: .1 });
   observer.observe(heading);
