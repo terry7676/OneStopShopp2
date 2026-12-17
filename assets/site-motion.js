@@ -4,8 +4,6 @@
   if (!animate || !window.matchMedia) return;
 
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (preference.matches) return;
-
   const active = new Set();
   const entrance = (element, distance, delay = 0) => {
     if (preference.matches || !element || element.contains(document.activeElement)) return;
@@ -18,7 +16,6 @@
     controls.then(() => active.delete(controls), () => active.delete(controls));
   };
 
-  document.querySelectorAll(".hero-content > *").forEach((part, i) => entrance(part, 12, i * 0.07));
   let observer;
   if ("IntersectionObserver" in window) {
     observer = new IntersectionObserver((entries) => {
@@ -37,8 +34,7 @@
 
   preference.addEventListener?.("change", (event) => {
     if (!event.matches) return;
-    observer?.disconnect();
     active.forEach((controls) => controls.cancel());
     active.clear();
-  }, { once: true });
+  });
 })();
