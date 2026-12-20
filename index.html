@@ -30,6 +30,12 @@
     />
     <link rel="icon" href="./assets/logo.jpg" />
     <link rel="stylesheet" href="./styles.css?v=2047" />
+    <link rel="stylesheet" href="./assets/heading-trace.css" />
+    <link rel="stylesheet" href="./assets/book-preview.css?v=2" />
+    <link rel="stylesheet" href="./assets/outer-space-puzzle.css?v=2" />
+    <link rel="stylesheet" href="./assets/outer-space-spotlight.css" />
+    <link rel="stylesheet" href="./assets/services.css" />
+    <link rel="stylesheet" href="./assets/app-projects.css?v=2" />
   </head>
   <body>
     <header class="navbar">
@@ -43,15 +49,31 @@
       <section class="hero">
         <div class="hero-content">
           <p class="tag">PUBLISHED AUTHOR • GHOSTWRITER • AI CONTENT SPECIALIST</p>
-          <h1>Creating stories, books, and content that inspire, educate, and engage.</h1>
+          <div class="heading-trace"><h1>Creating stories, books, and content that inspire, educate, and engage.</h1></div>
           <p class="subtext">
             Creator of the Magic of Me children's fantasy series and The Growth Journey personal development series. Published author,
             ghostwriter, and AI content specialist helping ideas become books, content, and digital experiences. I also develop brand
             identities, design logos, and build websites.
           </p>
           <div class="hero-buttons">
-            <a class="primary" href="#publications">View Publications</a><a class="secondary" href="#contact">Hire Me</a>
+            <a class="primary" href="#publications">View Publications</a><a class="secondary" href="#services">Hire Me</a>
           </div>
+        </div>
+      </section>
+      <section id="featured-book" class="outer-space-feature" aria-labelledby="outer-space-title">
+        <div class="outer-space-stage">
+          <div class="outer-space-copy">
+            <p class="outer-space-eyebrow">FEATURED WORD SEARCH</p>
+            <h2 id="outer-space-title">OuterSpace</h2>
+            <p class="outer-space-description">Explore 50 large-print word searches in the book. Your first mission: find six space words in this free mini puzzle.</p>
+            <div class="outer-space-actions">
+              <button type="button" class="primary" data-space-spotlight-play aria-haspopup="dialog" hidden>Play the mini puzzle</button>
+              <a class="secondary" href="https://www.amazon.com/dp/B0FHDQDHW8" target="_blank" rel="noopener noreferrer">View on Amazon</a>
+            </div>
+          </div>
+          <figure class="outer-space-art">
+            <img src="./assets/outer-space-revised.webp" alt="OuterSpace large-print word search cover" width="1102" height="1427" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </section>
       <section id="publications" class="section">
@@ -128,9 +150,9 @@
             /></a>
             <h4>Places Around the World</h4>
           </div>
-          <div class="book-card">
+          <div class="book-card" id="outer-space">
             <a href="https://www.amazon.com/dp/B0FHDQDHW8" target="_blank" rel="noopener noreferrer"
-              ><img loading="lazy" decoding="async" src="./assets/books/outer-space.jpg" alt="Outer Space"
+              ><img loading="lazy" decoding="async" src="./assets/outer-space-revised.webp" alt="OuterSpace large-print word search cover"
             /></a>
             <h4>Outer Space</h4>
           </div>
@@ -192,10 +214,10 @@
           </div>
         </div>
       </section>
-      <section class="section media-spotlight">
+      <section id="signal-in-the-noise" class="section media-spotlight">
         <h2>Signal in the Noise</h2>
         <div class="spotlight-video">
-          <video controls autoplay preload="auto" muted loop playsinline poster="./assets/signal-poster.jpg">
+          <video controls preload="none" playsinline poster="https://terry7676.github.io/OneStopShopp2/assets/signal-poster.jpg">
             <source src="./assets/signal-in-the-noise.mp4" type="video/mp4" />
           </video>
         </div>
@@ -206,6 +228,51 @@
         </p>
       </section>
       <section id="projects" class="section showcase-section">
+        <div id="built-apps" aria-labelledby="built-apps-heading">
+          <h2 id="built-apps-heading">App Projects</h2>
+          <div class="app-project-feature">
+            <article class="app-project">
+              <div class="app-project-art">
+                <img src="./assets/quietspace-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="QuietSpace: Find your focus zone. Blue map pins over a nighttime city skyline." />
+              </div>
+              <div class="app-project-copy">
+                <p class="app-project-status">Live web app</p>
+                <div class="app-project-heading">
+                  <img src="./assets/quietspace-logo.webp" width="192" height="192" loading="lazy" decoding="async" alt="" />
+                  <h3>QuietSpace</h3>
+                </div>
+                <p class="app-project-summary">Find quiet cafés, libraries, and coworking spots when you need a place to focus.</p>
+                <a class="primary" href="https://quietspace-662982527250.us-west2.run.app/" target="_blank" rel="noopener noreferrer">Try QuietSpace</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <section class="handshake-highlights" aria-labelledby="handshake-highlights-title">
+          <div class="handshake-highlights-header">
+            <h2 id="handshake-highlights-title">Handshake Highlights</h2>
+            <a href="https://app.joinhandshake.com/profiles/57a3gh">See all projects on Handshake</a>
+          </div>
+          <div class="handshake-highlights-grid">
+            <article class="card">
+              <p class="app-project-status">Motion design</p>
+              <h3>Terry: Icons That Draw Themselves</h3>
+              <p>Line icons draw stroke by stroke, reverse back out, and replay on hover.</p>
+              <a href="https://app.joinhandshake.com/ai-showcase/projects/3938801?ref=profile">View the icon project</a>
+            </article>
+            <article class="card">
+              <p class="app-project-status">Interactive web design</p>
+              <h3>Deadline by Design</h3>
+              <p>A chrome and electric-blue concept that pairs a live countdown with milestone checkboxes and a daily next action.</p>
+              <a href="https://app.joinhandshake.com/ai-showcase/projects/3777319?ref=profile">View the countdown project</a>
+            </article>
+            <article class="card">
+              <p class="app-project-status">Writing and voice</p>
+              <h3>Terry’s Voice: Making AI Sound Human</h3>
+              <p>A reusable voice guide based on five real writing samples, preserving sentence rhythm and word choice without generic AI phrasing.</p>
+              <a href="https://app.joinhandshake.com/ai-showcase/projects/3871597?ref=profile">View the voice project</a>
+            </article>
+          </div>
+        </section>
         <div class="grid">
           <article class="card" id="handshake-project">
             <a href="https://terry-hilliard-portfolio.vercel.app/" aria-label="Open my Handshake portfolio" style="display: block; margin-bottom: 1rem;">
@@ -218,66 +285,56 @@
         </div>
         <h2>Project Showcase</h2>
         <div class="video-grid">
-          <video controls autoplay
+          <video controls
             poster="https://res.cloudinary.com/dc8rtuiyk/video/upload/so_0,w_640/v1779399124/sample-video1_hhpzmg.jpg"
-            preload="auto"
-            muted
-            loop
+            preload="none"
             playsinline
           >
             <source
               src="https://res.cloudinary.com/dc8rtuiyk/video/upload/q_auto/f_mp4/v1779399124/sample-video1_hhpzmg.mp4"
               type="video/mp4"
             /></video
-          ><video controls autoplay
+          ><video controls
             poster="https://res.cloudinary.com/dc8rtuiyk/video/upload/so_0,w_640/v1779399124/sample-video2_ucpraj.jpg"
-            preload="auto"
-            muted
-            loop
+            preload="none"
             playsinline
           >
             <source
               src="https://res.cloudinary.com/dc8rtuiyk/video/upload/q_auto/f_mp4/v1779399124/sample-video2_ucpraj.mp4"
               type="video/mp4"
             /></video
-          ><video controls autoplay poster="./assets/showcase-video3.jpg" preload="auto" muted loop playsinline>
+          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video3.jpg" preload="none" playsinline>
             <source src="./assets/showcase-video3.mp4" type="video/mp4" /></video
-          ><video controls autoplay poster="./assets/showcase-video4.jpg" preload="auto" muted loop playsinline>
+          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video4.jpg" preload="none" playsinline>
             <source src="./assets/showcase-video4.mp4" type="video/mp4" /></video
-          ><video controls autoplay poster="./assets/showcase-video5.jpg" preload="auto" muted loop playsinline>
+          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video5.jpg" preload="none" playsinline>
             <source src="./assets/showcase-video5.mp4" type="video/mp4" /></video
-          ><video controls autoplay poster="./assets/showcase-video6.jpg" preload="auto" muted loop playsinline>
+          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video6.jpg" preload="none" playsinline>
             <source src="./assets/showcase-video6.mp4" type="video/mp4" />
           </video>
         </div>
       </section>
-      <section id="services" class="section dark-panel">
-        <h2>Services & Experience</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Published Author</h3>
-            <p>Multiple books and series published through Amazon KDP, including the Magic of Me and Growth Journey series.</p>
-          </div>
-          <div class="card">
+      <section id="services" class="section dark-panel" aria-labelledby="hire-heading">
+        <h2 id="hire-heading">Work with Terry</h2>
+        <p class="hire-intro">Tell me what you’re making and where you’re stuck. Pick the kind of help you need and send me a note.</p>
+        <div class="hire-grid">
+          <article class="card">
             <h3>Ghostwriting</h3>
-            <p>Long-form fiction, nonfiction, educational, and personal development manuscripts, from concept through publication.</p>
-          </div>
-          <div class="card">
-            <h3>Book Development</h3>
-            <p>Outlining, editing, proofreading, and publishing guidance.</p>
-          </div>
-          <div class="card">
-            <h3>AI Content Specialist</h3>
-            <p>
-              AI-assisted content workflows, plus hands-on experience evaluating AI-generated content, search relevance, response ranking,
-              prompt analysis, and human feedback systems.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Brand, Logo & Website Creation</h3>
-            <p>Brand identity, logo design, website creation, and digital content for authors and businesses.</p>
-          </div>
+            <p>Turn a rough idea into a manuscript, or get help shaping a draft you’ve already started.</p>
+            <a class="primary" href="mailto:onestopshopp76@gmail.com?subject=Ghostwriting%20inquiry">Email about ghostwriting</a>
+          </article>
+          <article class="card">
+            <h3>Book Development &amp; Design</h3>
+            <p>Get help with outlining, editing, cover design, and getting your book ready for publication.</p>
+            <a class="primary" href="mailto:onestopshopp76@gmail.com?subject=Book%20development%20inquiry">Email about your book</a>
+          </article>
+          <article class="card">
+            <h3>Websites &amp; Branding</h3>
+            <p>Build a website, design a logo, or create a consistent visual identity for your business or author brand.</p>
+            <a class="primary" href="mailto:onestopshopp76@gmail.com?subject=Website%20or%20branding%20inquiry">Email about your website</a>
+          </article>
         </div>
+        <p class="hire-note">Looking for AI evaluation and annotation? <a href="https://terry-hilliard-portfolio.vercel.app/">See my AI portfolio</a>.</p>
       </section>
       <section id="about" class="section about">
         <div class="about-box">
@@ -317,20 +374,10 @@
     <footer><p>© 2026 OneStopShopp Solutions • Published Author • Ghostwriter • AI Content Specialist</p></footer>
     <script>
       (function () {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          document.querySelectorAll("video").forEach(function (x) {
-            x.autoplay = false;
-            x.pause();
-            x.controls = true;
-          });
-        }
-      })();
-    </script>
-    <script>
-      (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || !("IntersectionObserver" in window)) return;
         var targets = [];
-        document.querySelectorAll("main > section").forEach(function (el) {
+        document.querySelectorAll("main > section:not(#signal-in-the-noise):not(#projects)").forEach(function (el) {
           el.classList.add("reveal");
           targets.push(el);
         });
@@ -339,7 +386,6 @@
           el.style.transitionDelay = (i % 4) * 0.08 + "s";
           targets.push(el);
         });
-        if (reduceMotion || !("IntersectionObserver" in window)) return;
         var io = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
@@ -356,5 +402,10 @@
         });
       })();
     </script>
+    <script defer src="./assets/heading-trace.js"></script>
+    <script defer src="./assets/outer-space-puzzle.js?v=2"></script>
+    <script defer src="./assets/book-preview-content.js"></script>
+    <script defer src="./assets/book-preview.js?v=2"></script>
+    <script defer src="./assets/outer-space-spotlight.js"></script>
   </body>
 </html>

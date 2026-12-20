@@ -1,0 +1,21 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.55 'Segoe UI',system-ui,sans-serif; color: #142037; background: #edf3fc; }
+main { max-width: 42rem; margin: 1.5rem auto; padding: 1.25rem clamp(.9rem,4vw,2rem); background: white; border: 1px solid #b0bfd3; border-radius: .8rem; }
+h1 { margin: .3rem 0; line-height: 1.08; }
+.kicker { font-weight: 750; letter-spacing: .12em; font-size: .8rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: 1.4rem; }
+nav a { color: #214779; }
+nav button { background: #214779; color: white; font: inherit; padding: .5rem .8rem; border: 0; border-radius: .35rem; cursor: pointer; }
+table { width: min(100%, 23rem); margin: 1.2rem auto; table-layout: fixed; border-collapse: collapse; }
+td { height: clamp(1.85rem, 9vw, 2.85rem); text-align: center; border: 1px solid #546175; font-size: clamp(.95rem, 4vw, 1.32rem); font-weight: 750; }
+ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; list-style: none; padding: 0; font-weight: 700; letter-spacing: .045em; }
+footer { border-top: 1px solid #b0bfd3; margin-top: 1.2rem; padding-top: .75rem; font-size: .88rem; }
+@page { margin: .5in; }
+@media print {
+  body { color: #000; background: white; }
+  main { margin: 0; padding: 0; border: none; }
+  nav { display: none; }
+  table { break-inside: avoid; }
+  td { border-color: #000; }
+}

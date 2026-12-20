@@ -1,0 +1,48 @@
+.book-preview-dialog.space-puzzle-dialog { width: min(28rem, calc(100% - 1rem)); }
+.space-puzzle-dialog .book-preview-paper {
+  background: radial-gradient(ellipse at top,#1d3561,#091327 65%);
+  color: #f1f7ff;
+  padding: .9rem clamp(.5rem,3vw,1rem);
+}
+.space-puzzle-dialog .book-preview-series,
+.space-puzzle-dialog .book-preview-author { display: none; }
+.space-puzzle-dialog .book-preview-thumbnail { display: none; }
+.space-puzzle-kicker { font-size: .76rem; font-weight: 750; letter-spacing: .16em; color: #a9cfff; }
+.space-puzzle { width: 100%; }
+#space-instructions { margin: .22rem auto .65rem; max-width: 34ch; font-size: .82rem; color: #d5e3f4; }
+.space-puzzle-board {
+  display: grid; grid-template-columns: repeat(8,minmax(0,1fr));
+  gap: 2px; margin: auto; max-width: 21rem; padding: .28rem;
+  background: #081021; border: 1px solid #385580; border-radius: .55rem;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.space-puzzle-board button {
+  min-width: 0; aspect-ratio: 1; display: grid; place-items: center;
+  font: inherit; font-weight: 750; font-size: clamp(.92rem, 4.5vw, 1.18rem);
+  border: 1px solid #2e476e; border-radius: .27rem;
+  background: #182943; color: #f0f6ff; cursor: pointer;
+  padding: 0; -webkit-tap-highlight-color: transparent;
+}
+.space-puzzle-board button:focus-visible { outline-offset: -3px; outline-color: white; }
+.space-puzzle-board button.space-selected { border-color: #a6dcff; background: #2e5185; }
+.space-puzzle-board button.space-found { background: #175196; border-color: #76c3ff; box-shadow: inset 0 0 .55rem #4f9dff7d; }
+.space-puzzle-words {
+  list-style: none; padding: .66rem 0 .25rem; margin: auto;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .26rem .42rem;
+  font-size: .79rem; font-weight: 700; letter-spacing: .03em;
+}
+.space-puzzle-words li { padding: .13rem .35rem; border: 1px solid #39567e; border-radius: .3rem; }
+.space-puzzle-words .space-word-found { color: #adddff; text-decoration: line-through; border-color: #8ac9ff; }
+.space-puzzle-footer { display: flex; align-items: center; justify-content: center; gap: .7rem; color: #e2efff; font-size: .85rem; }
+.space-reset { min-height: 2.3rem; padding: .15rem .5rem; color: #cae6ff; background: transparent; border: 0; text-decoration: underline; cursor: pointer; font: inherit; }
+.book-preview-trigger.space-puzzle-trigger { border-color: #83bcff; background: #153762; }
+.space-puzzle-dialog .book-preview-amazon { background: #1b457d; margin-top: 0; }
+
+#outer-space { scroll-margin-top: 10rem; }
+.space-print-link {
+  display: inline-block;
+  color: #badcff;
+  text-underline-offset: .2em;
+  font-size: .9rem;
+}
+.space-print-link[hidden] { display: none; }

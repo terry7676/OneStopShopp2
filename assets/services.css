@@ -1,0 +1,23 @@
+#services { scroll-margin-top: 8rem; }
+#services h2 { margin-bottom: .65rem; }
+.hire-intro { max-width: 38rem; margin: 0 auto 1.6rem; color: #d1ddef; text-align: center; }
+.hire-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .9rem;
+}
+.hire-grid article {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg,#151f38,#0c1327);
+  border: 1px solid #34496d;
+}
+.hire-grid h3 { margin: 0 0 .4rem; }
+.hire-grid p { margin-bottom: 1.25rem; color: #d1ddef; }
+.hire-grid .primary { align-self: flex-start; margin-top: auto; width: fit-content; padding: .6rem .85rem; }
+#services .hire-note { margin-top: 1.15rem; text-align: center; color: #cbd5e1; }
+#services .hire-note a { color: #9ed0ff; text-underline-offset: .18em; }
+#services .hire-note a:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+@media (max-width: 768px) {
+  #services { padding: 2.25rem 1rem; }
+}

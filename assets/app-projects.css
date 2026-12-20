@@ -1,0 +1,50 @@
+#built-apps { margin-bottom: 2.6rem; scroll-margin-top: 8rem; }
+#built-apps h2 { margin-bottom: 1.1rem; }
+.app-project-feature { display: block; }
+.app-project {
+  --app-accent: #71dcee;
+  --app-deep: #143749;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(142deg,#18233b,#0e152a);
+  border: 1px solid #43577b;
+  border-radius: 1rem;
+}
+.app-project-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 74%,var(--app-deep),#0a1325 78%);
+  border-bottom: 1px solid #43577b;
+  color: var(--app-accent);
+}
+.app-project-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.app-project-heading { display: flex; align-items: center; gap: .5rem; }
+.app-project-heading img { width: 2.65rem; height: 2.65rem; object-fit: contain; }
+.app-project-copy { flex: 1; padding: 1rem 1.2rem 1.35rem; display: flex; flex-direction: column; align-items: flex-start; gap: .42rem; }
+.app-project-status { color: var(--app-accent); font-size: .8rem; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; }
+.app-project h3 { font-size: 1.4rem; line-height: 1.1; }
+.app-project-summary { margin-bottom: .7rem; color: #d1ddef; }
+.app-project .primary,.app-project .secondary { margin-top: auto; padding: .65rem .95rem; }
+
+@media (min-width: 44rem) {
+  .app-project-feature .app-project { display: grid; grid-template-columns: minmax(0, 60%) minmax(0, 1fr); }
+  .app-project-feature .app-project-art { min-height: 12rem; border-bottom: 0; border-right: 1px solid #43577b; }
+  .app-project-feature .app-project-copy { justify-content: center; padding: 1.5rem 1.75rem; }
+  .app-project-feature .app-project h3 { font-size: 1.65rem; }
+  .app-project-feature .app-project .primary { margin-top: .2rem; }
+}
+
+.handshake-highlights { margin-bottom: 2.6rem; }
+.handshake-highlights-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .55rem 1.25rem; margin-bottom: 1.1rem; }
+.handshake-highlights-header h2 { margin: 0; }
+.handshake-highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.handshake-highlights-grid .card { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.handshake-highlights-grid .app-project-status { --app-accent: #71dcee; }
+.handshake-highlights-grid .card > a { margin-top: auto; padding-top: .45rem; align-self: flex-start; }
+
+/* Treat the reel and its following projects as one visual sequence. */
+#signal-in-the-noise { padding-bottom: clamp(1rem, 2.4vw, 1.75rem); }
+#projects.showcase-section { padding-top: 0; }
+#projects #built-apps h2 { line-height: 1.25; }

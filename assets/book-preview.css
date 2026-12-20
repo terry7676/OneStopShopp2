@@ -1,0 +1,189 @@
+.book-cover-shine {
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+}
+.book-card .book-cover-shine img { box-shadow: none; }
+.book-card .book-cover-shine img:hover { transform: none; }
+.book-preview-trigger {
+  display: inline-block;
+  margin-top: .5rem;
+  min-height: 2.75rem;
+  padding: .35rem .9rem;
+  color: #d7eaff;
+  background: #101b36;
+  border: 1px solid #355684;
+  border-radius: .55rem;
+  cursor: pointer;
+  font-weight: 600; line-height: 1.4;
+  font-family: inherit;
+  font-size: .875rem;
+}
+.book-preview-trigger:hover { background: #1d315a; }
+.book-preview-trigger:focus-visible,
+.book-preview-dialog :focus-visible { outline: 2px solid #6198ec; outline-offset: 3px; }
+
+.book-preview-dialog {
+  inset: 0;
+  margin: auto;
+  width: min(27rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  border: 1px solid #36588a;
+  border-radius: 1.1rem;
+  background: #0c1429;
+  color: #fff;
+  padding: 3rem 1rem 1rem;
+  box-shadow: 0 1.5rem 6rem #000a;
+}
+.book-preview-dialog::backdrop { background: #020613d9; }
+.book-preview-close {
+  position: absolute;
+  z-index: 4;
+  top: .5rem;
+  right: .6rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: .6rem;
+  background: #1b2b4a;
+  color: white;
+  font: 1.6rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.book-preview-stage {
+  position: relative;
+  perspective: 1000px;
+  isolation: isolate;
+}
+.book-preview-paper {
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  padding: 1.35rem .95rem;
+  background: linear-gradient(90deg,#d9cdb7 0,#f8f0df 7%,#fff9eb 75%,#eee2ca 100%);
+  color: #1a2840;
+  border-radius: .35rem .75rem .75rem .35rem;
+  text-align: center;
+}
+.book-preview-paper h2 { font-size: clamp(1.4rem, 5vw, 2.15rem); line-height: 1.12; text-wrap: balance; }
+.book-preview-series { color: #375784; font-size: .85rem; font-weight: 700; }
+.book-preview-author { color: #40506a; }
+.book-preview-thumbnail { max-width: 6rem; max-height: 6.75rem; object-fit: contain; border-radius: .2rem; }
+.book-preview-amazon {
+  display: inline-block;
+  margin-top: .4rem;
+  border-radius: .55rem;
+  padding: .55rem .9rem;
+  color: #fff;
+  background: #173b70;
+  text-decoration: none;
+  font-weight: 650;
+}
+.book-preview-leaf { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-cover-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 34%, #cce4ff45 48%, #fff8 50%, #b0ceff33 54%, transparent 67%);
+    transform: translateX(-105%);
+  }
+  .book-cover-swept::after { animation: book-cover-sweep .9s ease-out both; }
+  .book-preview-dialog[open] .book-preview-leaf {
+    display: block;
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    animation: book-cover-open .88s cubic-bezier(.28,.05,.21,1) both;
+  }
+  .book-preview-leaf > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: .35rem .75rem .75rem .35rem;
+    backface-visibility: hidden;
+  }
+  .book-preview-leaf img { object-fit: contain; background: #111d37; }
+  .book-preview-leaf span {
+    transform: rotateY(180deg);
+    background: linear-gradient(90deg,#dfd1b7,#faf0d9 55%,#e0d0b4);
+  }
+}
+@keyframes book-cover-sweep { to { transform: translateX(105%); } }
+@keyframes book-cover-open {
+  0%, 9% { transform: rotateY(0); opacity: 1; }
+  78% { opacity: 1; }
+  100% { transform: rotateY(-136deg); opacity: 0; visibility: hidden; }
+}
+
+/* Seat every cover on the same baseline without cropping its artwork. */
+#publications .book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#publications .book-card > a:first-child {
+  --cover-width: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(100%, var(--cover-width));
+  aspect-ratio: 5 / 7;
+  flex: none;
+  box-shadow: none;
+}
+#publications .book-card > a:first-child img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+#publications .book-card h4 { margin-bottom: .5rem; }
+#publications .book-card .book-preview-trigger { margin-top: auto; }
+@media (max-width: 768px) {
+  #publications .book-card > a:first-child { --cover-width: 165px; }
+}
+.original-preview-page {
+  width: min(100%, 16rem);
+  margin: .15rem auto;
+}
+.original-preview-page[hidden] { display: none; }
+.original-preview-label { font-size: .78rem; font-weight: 650; color: #405575; margin-bottom: .35rem; }
+.original-preview-page a { display: grid; gap: .32rem; justify-items: center; color: #173b70; font-size: .88rem; }
+.original-preview-page img {
+  width: 100%; height: auto; max-height: 15.5rem; object-fit: contain;
+  display: block; background: white; border: 1px solid #d2c6ac;
+}
+
+/* A readable look inside, not a second copy of the cover. */
+.book-preview-dialog:not(.space-puzzle-dialog) { width: min(39rem, calc(100% - 1.5rem)); }
+.book-preview-dialog.book-chapter-dialog { width: min(45rem, calc(100% - 1.5rem)); }
+.book-preview-paper { min-height: 0; }
+.book-preview-details { width: 100%; max-width: 37rem; }
+.book-preview-dialog:not(.space-puzzle-dialog) .book-preview-details { text-align: left; }
+.book-preview-details { display: grid; gap: .58rem; }
+.preview-hook { color: #173b70; font-weight: 750; font-size: 1.13rem; line-height: 1.4; }
+.preview-activity, .preview-reader { background: #fffdf4; border: 1px solid #d6c9b0; border-radius: .55rem; padding: .85rem 1rem; }
+.preview-eyebrow { color: #375784; font-weight: 750; font-size: .82rem; margin-bottom: .25rem; }
+.preview-note { font-size: .82rem; color: #43536d; }
+.preview-reader-page { margin: .6rem 0 .8rem; max-height: 42dvh; overflow: auto; line-height: 1.65; scrollbar-gutter: stable; }
+.preview-reader-page p + p { margin-top: .66rem; }
+.preview-reader-controls { display: flex; justify-content: space-between; align-items: center; gap: .3rem; margin-bottom: .6rem; }
+.preview-reader-controls button { background: #173b70; color: white; font: inherit; border: 0; border-radius: .4rem; padding: .35rem .55rem; min-height: 2.65rem; cursor: pointer; }
+.preview-reader-controls button:disabled { opacity: .48; cursor: default; }
+.preview-reader-count { font-size: .82rem; text-align: center; }
+.preview-reader-pdf { color: #193e78; font-weight: 650; text-underline-offset: .18rem; }
+.preview-game-note { font-size: .91rem; color: #d6e8ff; }
