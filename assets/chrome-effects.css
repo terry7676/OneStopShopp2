@@ -1,0 +1,64 @@
+/* Small, self-contained effects. The original brand and artwork remain intact. */
+.logo-motion-ready { position: relative; isolation: isolate; cursor: pointer; }
+.logo-motion-ready:focus-visible { outline: 2px solid #8fc9ff; outline-offset: 7px; border-radius: .35rem; }
+.brand-fracturing > .logo-icon, .brand-fracturing > .logo-text { opacity: 0; }
+.brand-fragment-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.brand-fragment { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.brand-fragment > * { position: absolute !important; margin: 0 !important; animation: none !important; }
+.brand-fracturing::after {
+  content: ''; position: absolute; z-index: 4; pointer-events: none; inset: -6px -8px;
+  background: linear-gradient(100deg,transparent 36%,#80caff3b 49%,#e2f6ff9c 50%,transparent 64%);
+  opacity: 0; animation: brand-reassembly-flash 1.65s ease-out both;
+}
+@keyframes brand-reassembly-flash {
+  0%, 74% { opacity: 0; transform: translateX(-15%); }
+  87% { opacity: .72; }
+  100% { opacity: 0; transform: translateX(15%); }
+}
+@media (max-width: 768px) {
+  /* Keep the original type size, but ensure the new fragments have room on phones. */
+  .navbar { padding: 14px 16px; overflow: clip; }
+  .navbar nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 18px; }
+  .navbar nav a { margin-left: 0; }
+  .navbar .logo { max-width: 100%; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .book-cover-tilt { transform-origin: 50% 50%; transition: transform .24s cubic-bezier(.2,.72,.2,1); }
+  .book-cover-tilt.cover-tilting:not(.particle-pending):not(.particle-forming) {
+    transform: perspective(680px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(12px);
+    transition-duration: .10s;
+  }
+  .book-cover-tilt::before {
+    content: ''; position: absolute; z-index: 2; pointer-events: none;
+    left: var(--cover-left,0px); top: var(--cover-top,0px); width: var(--cover-w,0px); height: var(--cover-h,0px);
+    border-radius: 12px; opacity: 0;
+    background: radial-gradient(ellipse at var(--reflect-x,50%) var(--reflect-y,45%),#f0f7ff65 0,#97cbff30 25%,transparent 62%),
+      linear-gradient(var(--reflect-angle,110deg),transparent 33%,#dcefff55 47%,#fbfdff6e 50%,#dcefff33 54%,transparent 69%);
+    mix-blend-mode: screen; transition: opacity .25s ease;
+  }
+  .book-cover-tilt.cover-tilting:not(.particle-pending):not(.particle-forming)::before { opacity: .53; }
+  .book-cover-tilt.cover-tilting:not(.particle-pending):not(.particle-forming) img {
+    filter: drop-shadow(0 6px 9px #4199ff36);
+    transform: none;
+  }
+}
+.project-circuit { position: relative; isolation: isolate; }
+.project-trace { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); pointer-events: none; z-index: 3; overflow: visible; }
+.project-trace rect { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.project-trace .circuit-line { transition: stroke-dashoffset 1.3s cubic-bezier(.28,.68,.25,1), opacity .22s ease; filter: drop-shadow(0 0 3px #43a9ff); }
+.project-circuit.is-traced .circuit-line { stroke-dashoffset: 0; opacity: .68; }
+.project-circuit.is-traced:hover .circuit-line { opacity: 1; filter: drop-shadow(0 0 5px #63caff); }
+.project-trace .circuit-spark { stroke-dasharray: 8 92; filter: drop-shadow(0 0 5px #68dfff); stroke-width: 2.8; }
+.project-circuit.is-traced .circuit-spark { animation: circuit-spark 1.30s cubic-bezier(.28,.68,.25,1) both; }
+@keyframes circuit-spark {
+  0% { stroke-dashoffset: 108; opacity: 0; }
+  10%, 82% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-fracturing > .logo-icon, .brand-fracturing > .logo-text { opacity: 1; }
+  .brand-fragment-layer,.brand-fracturing::after,.project-trace { display:none; }
+}
+/* Keep the project collection link legible beside the new blue border treatment. */
+.handshake-highlights-header > a { color: #a5d5ff; text-underline-offset: .22em; }
+.handshake-highlights-header > a:hover { color: #eff8ff; }
