@@ -188,5 +188,29 @@ window.oneStopShoppBookPreviews = {
       ],
       "title": "Blast from the Past"
     }
+  },
+  "B0HXBHL4BZ": {
+    "game": {
+      "title": "Jumbo Puzzle Mix",
+      "summary": "120 large-print puzzles: 60 word searches, 30 crosswords, and 30 Sudoku puzzles, with answers in the back.",
+      "board": [
+        "PKZPMSUZ",
+        "EFSUMSFN",
+        "NLUZTOFI",
+        "CIDZJRVA",
+        "ITOLCCUR",
+        "LVKEKJCB",
+        "IYUUINQH",
+        "FXHCRAES"
+      ],
+      "words": [
+        "SUDOKU",
+        "SEARCH",
+        "CROSS",
+        "PUZZLE",
+        "PENCIL",
+        "BRAIN"
+      ]
+    }
   }
 };

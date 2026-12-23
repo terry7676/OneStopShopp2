@@ -113,6 +113,7 @@
       coverFace.src = cover.currentSrc || cover.src;
       details.replaceChildren();
       if (canPlay) {
+        if (entry?.game?.summary) add(details, 'p', entry.game.summary, 'preview-game-note');
         add(details, 'p', entry?.game ? entry.game.title + ' · a bonus puzzle made for this site.' : 'Try a bonus space-themed puzzle made for this site.', 'preview-game-note');
         details.append(window.oneStopShoppSpacePuzzle(entry?.game));
         if (outer) {
