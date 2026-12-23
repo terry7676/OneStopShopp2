@@ -1,0 +1,19 @@
+/* Scroll-reveal the artwork itself, without changing layout or links. */
+@media (prefers-reduced-motion: no-preference) {
+  .particle-pending > img, .particle-forming > img { opacity: 0; }
+  .particle-forming { overflow: visible !important; }
+  .particle-forming > img { transform: none !important; transition: none !important; }
+  .particle-pending.book-cover-shine::after,
+  .particle-forming.book-cover-shine::after { content: none; }
+  .book-particle-canvas {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    z-index: 3;
+    max-width: none;
+    border: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-particle-canvas { display: none; }
+}

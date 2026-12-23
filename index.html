@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="./styles.css?v=2047" />
     <link rel="stylesheet" href="./assets/heading-trace.css" />
     <link rel="stylesheet" href="./assets/book-preview.css?v=2" />
+    <link rel="stylesheet" href="./assets/book-particles.css?v=1" />
     <link rel="stylesheet" href="./assets/outer-space-puzzle.css?v=2" />
     <link rel="stylesheet" href="./assets/outer-space-spotlight.css" />
     <link rel="stylesheet" href="./assets/services.css" />
@@ -377,11 +378,11 @@
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reduceMotion || !("IntersectionObserver" in window)) return;
         var targets = [];
-        document.querySelectorAll("main > section:not(#signal-in-the-noise):not(#projects)").forEach(function (el) {
+        document.querySelectorAll("main > section:not(#signal-in-the-noise):not(#projects):not(#publications):not(#featured-book)").forEach(function (el) {
           el.classList.add("reveal");
           targets.push(el);
         });
-        document.querySelectorAll(".grid > *, .book-grid > *").forEach(function (el, i) {
+        document.querySelectorAll(".grid > *").forEach(function (el, i) {
           el.classList.add("reveal");
           el.style.transitionDelay = (i % 4) * 0.08 + "s";
           targets.push(el);
@@ -407,5 +408,6 @@
     <script defer src="./assets/book-preview-content.js"></script>
     <script defer src="./assets/book-preview.js?v=2"></script>
     <script defer src="./assets/outer-space-spotlight.js"></script>
+    <script defer src="./assets/book-particles.js?v=1"></script>
   </body>
 </html>
