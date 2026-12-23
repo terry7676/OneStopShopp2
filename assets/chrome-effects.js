@@ -33,49 +33,64 @@
         fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: cs.fontSize,
         backgroundPosition: cs.backgroundPosition, animation: 'none'
       });
-      return copy;
+      return {copy, x:r.left-bounds.left, y:r.top-bounds.top, width:r.width, height:r.height, icon:node.classList.contains('logo-icon')};
     });
     brandLayer = document.createElement('span');
     brandLayer.className = 'brand-fragment-layer';
     brandLayer.setAttribute('aria-hidden','true');
-    const cols = 9, rows = bounds.height > 50 ? 3 : 2;
-    const point = (x,y) => {
-      const dx = x===0||x===cols ? 0 : (Math.random()-.5)*3.8;
-      const dy = y===0||y===rows ? 0 : (Math.random()-.5)*13;
-      return [x*100/cols+dx,y*100/rows+dy];
-    };
-    const vertices = Array.from({length:rows+1},(_,y)=>Array.from({length:cols+1},(_,x)=>point(x,y)));
     const small = innerWidth < 769;
-    const duration = 1650;
-    const animateTriangle = pts => {
+    const duration = 2900;
+    const animateTriangle = (pts, snapshot) => {
       const fragment = document.createElement('span');
       fragment.className = 'brand-fragment';
       fragment.style.clipPath = 'polygon('+pts.map(p=>p[0]+'% '+p[1]+'%').join(',')+')';
-      // Rotate each shard around its own center, rather than the whole wordmark.
+      // Individual shards, each with its own center, tumble completely away.
       const cx=pts.reduce((n,p)=>n+p[0],0)/3, cy=pts.reduce((n,p)=>n+p[1],0)/3;
       fragment.style.transformOrigin = cx+'% '+cy+'%';
-      snapshots.forEach(s=>fragment.append(s.cloneNode(true)));
+      fragment.append(snapshot.copy.cloneNode(true));
       brandLayer.append(fragment);
-      const dx=(cx-50)*(small?.38:.83)+(Math.random()-.5)*(small?30:50);
-      const dy=(cy-50)*(small?.38:.68)+(Math.random()-.5)*(small?25:35);
-      const angle=(Math.random()-.5)*75;
-      const lag = Math.random()*70;
+      const theta = Math.random()*Math.PI*2;
+      const radius = (small ? 28 : 55) + Math.random()*(small ? 43 : 90);
+      const dx = Math.cos(theta)*radius + (cx-50)*(small ? .45 : .96);
+      const dy = Math.sin(theta)*radius*(small ? .48 : .65);
+      const angle = (Math.random()<.5 ? -1 : 1)*(75+Math.random()*180);
+      const lag = Math.random()*95;
+      const pose = (x,y,r,scale)=>'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+scale+')';
+      const solid = pose(0,0,0,1);
+      const glow = 'brightness(1.85) saturate(.68) drop-shadow(0 0 3px #7fcdff)';
       const animation = fragment.animate([
-        {transform:'translate(0,0) rotate(0deg) scale(1)',filter:'brightness(1)',opacity:1,offset:0},
-        {transform:'translate(0,0) rotate(0deg) scale(1)',filter:'brightness(1)',opacity:1,offset:.07},
-        {transform:'translate('+dx+'px,'+dy+'px) rotate('+angle+'deg) scale(.79)',filter:'brightness(1.8) saturate(.72) drop-shadow(0 0 3px #72bdff)',opacity:.87,offset:.43},
-        {transform:'translate('+(-dx*.20)+'px,'+(-dy*.22)+'px) rotate('+(-angle*.16)+'deg) scale(1.04)',filter:'brightness(1.48) drop-shadow(0 0 4px #72bdff)',opacity:1,offset:.72},
-        {transform:'translate(0,0) rotate(0deg) scale(1)',filter:'brightness(1)',opacity:1,offset:.94},
-        {transform:'translate(0,0) rotate(0deg) scale(1)',filter:'brightness(1)',opacity:1,offset:1}
-      ],{duration:duration-lag,delay:lag,fill:'both',easing:'ease-in-out'});
+        {transform:solid,filter:'brightness(1)',opacity:1,offset:0},
+        {transform:solid,filter:'brightness(1)',opacity:1,offset:.045},
+        {transform:pose(dx*.52,dy*.60,angle*.38,.68),filter:glow,opacity:1,offset:.20},
+        {transform:pose(dx*.91,dy*.92,angle*.83,.26),filter:glow,opacity:.84,offset:.36},
+        {transform:pose(dx,dy,angle,.035),filter:glow,opacity:0,offset:.47},
+        // Hold a genuinely empty wordmark: EVERY shard is invisible before returning.
+        {transform:pose(dx,dy,angle,.035),filter:glow,opacity:0,offset:.63},
+        {transform:pose(dx*.82,dy*.82,angle*.75,.29),filter:glow,opacity:.82,offset:.75},
+        {transform:pose(dx*.18,dy*.18,angle*.13,.82),filter:glow,opacity:1,offset:.88},
+        {transform:solid,filter:'brightness(1.28)',opacity:1,offset:.955},
+        {transform:solid,filter:'brightness(1)',opacity:1,offset:1}
+      ],{duration:duration-lag,delay:lag,fill:'both',easing:'linear'});
       animation.oncancel=()=>{};
     };
     try {
       logo.append(brandLayer);
-      for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
-        const a=vertices[y][x],b=vertices[y][x+1],c=vertices[y+1][x],d=vertices[y+1][x+1];
-        if ((x+y)%2) {animateTriangle([a,b,c]);animateTriangle([b,d,c]);}
-        else {animateTriangle([a,b,d]);animateTriangle([a,d,c]);}
+      // Separate meshes for the icon and the lettering: neither remains in large chunks.
+      for(const snapshot of snapshots){
+        const cols=snapshot.icon?5:(small?13:16);
+        const rows=snapshot.icon?5:Math.max(4,Math.ceil(snapshot.height/12));
+        const point=(x,y)=>{
+          const dx=x===0||x===cols?0:(Math.random()-.5)*snapshot.width/cols*.46;
+          const dy=y===0||y===rows?0:(Math.random()-.5)*snapshot.height/rows*.46;
+          return [(snapshot.x+x*snapshot.width/cols+dx)*100/bounds.width,
+                  (snapshot.y+y*snapshot.height/rows+dy)*100/bounds.height];
+        };
+        const vertices=Array.from({length:rows+1},(_,y)=>Array.from({length:cols+1},(_,x)=>point(x,y)));
+        for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+          const a=vertices[y][x],b=vertices[y][x+1],c=vertices[y+1][x],d=vertices[y+1][x+1];
+          if((x+y)%2){animateTriangle([a,b,c],snapshot);animateTriangle([b,d,c],snapshot);}
+          else{animateTriangle([a,b,d],snapshot);animateTriangle([a,d,c],snapshot);}
+        }
       }
       brandPlaying = true;
       logo.classList.add('brand-fracturing');
