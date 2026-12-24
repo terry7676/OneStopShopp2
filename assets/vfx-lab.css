@@ -33,3 +33,5 @@
   .vfx-lab { scroll-margin-top:7rem; }
 }
 @media(prefers-reduced-motion:reduce) { .vfx-card { transition:none; } }
+.vfx-tiktok-link { display:inline-block; margin-top:.4rem; font-size:.92rem; color:#9fd3ff; text-underline-offset:.2em; font-weight:700; }
+.vfx-tiktok-link:hover { color:#fff; }
