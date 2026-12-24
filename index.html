@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="./assets/services.css" />
     <link rel="stylesheet" href="./assets/app-projects.css?v=2" />
     <link rel="stylesheet" href="./assets/chrome-effects.css?v=2" />
+    <link rel="stylesheet" href="./assets/vfx-lab.css?v=1" />
   </head>
   <body>
     <header class="navbar">
@@ -291,36 +292,56 @@
             <a href="https://terry-hilliard-portfolio.vercel.app/">Open my Handshake portfolio</a>
           </article>
         </div>
-        <h2>Project Showcase</h2>
-        <div class="video-grid">
-          <video controls
-            poster="https://res.cloudinary.com/dc8rtuiyk/video/upload/so_0,w_640/v1779399124/sample-video1_hhpzmg.jpg"
-            preload="none"
-            playsinline
-          >
-            <source
-              src="https://res.cloudinary.com/dc8rtuiyk/video/upload/q_auto/f_mp4/v1779399124/sample-video1_hhpzmg.mp4"
-              type="video/mp4"
-            /></video
-          ><video controls
-            poster="https://res.cloudinary.com/dc8rtuiyk/video/upload/so_0,w_640/v1779399124/sample-video2_ucpraj.jpg"
-            preload="none"
-            playsinline
-          >
-            <source
-              src="https://res.cloudinary.com/dc8rtuiyk/video/upload/q_auto/f_mp4/v1779399124/sample-video2_ucpraj.mp4"
-              type="video/mp4"
-            /></video
-          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video3.jpg" preload="none" playsinline>
-            <source src="./assets/showcase-video3.mp4" type="video/mp4" /></video
-          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video4.jpg" preload="none" playsinline>
-            <source src="./assets/showcase-video4.mp4" type="video/mp4" /></video
-          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video5.jpg" preload="none" playsinline>
-            <source src="./assets/showcase-video5.mp4" type="video/mp4" /></video
-          ><video controls poster="https://terry7676.github.io/OneStopShopp2/assets/showcase-video6.jpg" preload="none" playsinline>
-            <source src="./assets/showcase-video6.mp4" type="video/mp4" />
-          </video>
-        </div>
+        <section id="vfx-lab" class="vfx-lab" aria-labelledby="vfx-lab-heading">
+          <p class="vfx-eyebrow">Independent creative experiments</p>
+          <h2 id="vfx-lab-heading" class="vfx-title">AI Visual Effects Lab</h2>
+          <p class="vfx-intro">Exploring cinematic AI video through creature transformations, futuristic motion, surreal environments, and elemental effects.</p>
+          <div class="vfx-feature">
+            <div class="vfx-feature-media">
+              <video controls preload="none" playsinline muted poster="./assets/vfx-showreel-poster.webp" aria-label="AI Visual Effects Lab silent showreel">
+                <source src="./assets/vfx-showreel.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="vfx-feature-copy">
+              <p class="vfx-eyebrow">Featured reel · 20 seconds</p>
+              <h3>Four worlds. One creative vision.</h3>
+              <p>A short, silent cut of four visual experiments, starting with an audience favorite: the werewolf transformation.</p>
+              <div class="vfx-stat"><strong>47K+</strong><span>TikTok views on the werewolf clip in a couple of weeks</span><small>Creator-reported milestone</small></div>
+            </div>
+          </div>
+          <h3 class="vfx-group-title">Featured experiments</h3>
+          <div class="vfx-grid">
+            <article class="vfx-card">
+              <video controls preload="none" playsinline poster="./assets/vfx-werewolf.webp" aria-label="Werewolf transformation video"><source src="https://res.cloudinary.com/dc8rtuiyk/video/upload/q_auto/f_mp4/v1779399124/sample-video1_hhpzmg.mp4" type="video/mp4" /></video>
+              <div class="vfx-card-copy"><p class="vfx-eyebrow">Audience favorite · Creature effects</p><h4>Werewolf Transformation</h4><p>A city street becomes the stage for a dramatic human-to-creature metamorphosis.</p></div>
+            </article>
+            <article class="vfx-card">
+              <video controls preload="none" playsinline poster="./assets/vfx-cyber-runner.webp" aria-label="Cyber runner video"><source src="https://res.cloudinary.com/dc8rtuiyk/video/upload/q_auto/f_mp4/v1779399124/sample-video2_ucpraj.mp4" type="video/mp4" /></video>
+              <div class="vfx-card-copy"><p class="vfx-eyebrow">Sci-fi effects · Transformation</p><h4>Cyber Runner</h4><p>A runner transforms into sleek cybernetic armor against an electric-blue futuristic skyline.</p></div>
+            </article>
+            <article class="vfx-card">
+              <video controls preload="none" playsinline poster="./assets/vfx-cosmic-portal.webp" aria-label="Cosmic portal vertical video"><source src="./assets/showcase-video4.mp4" type="video/mp4" /></video>
+              <div class="vfx-card-copy"><p class="vfx-eyebrow">Surreal environments · Vertical film</p><h4>Cosmic Portal</h4><p>A familiar roadway opens into a purple cosmic landscape. Presented in its original vertical format.</p></div>
+            </article>
+            <article class="vfx-card">
+              <video controls preload="none" playsinline poster="./assets/vfx-fire-dance.webp" aria-label="Fire dance video"><source src="./assets/showcase-video6.mp4" type="video/mp4" /></video>
+              <div class="vfx-card-copy"><p class="vfx-eyebrow">Elemental effects · Motion</p><h4>Fire Dance</h4><p>Flame, movement, and reflected light create a cinematic performance in a dark alley.</p></div>
+            </article>
+          </div>
+          <details class="vfx-more">
+            <summary>More experiments (2)</summary>
+            <div class="vfx-grid">
+              <article class="vfx-card">
+                <video controls preload="none" playsinline poster="./assets/showcase-video3.jpg" aria-label="Ember transformation video"><source src="./assets/showcase-video3.mp4" type="video/mp4" /></video>
+                <div class="vfx-card-copy"><p class="vfx-eyebrow">Character transformation</p><h4>Ember Transformation</h4><p>A portrait transforms into a glowing, armored fantasy character.</p></div>
+              </article>
+              <article class="vfx-card">
+                <video controls preload="none" playsinline poster="./assets/showcase-video5.jpg" aria-label="Rooftop fire burst video"><source src="./assets/showcase-video5.mp4" type="video/mp4" /></video>
+                <div class="vfx-card-copy"><p class="vfx-eyebrow">Action effects</p><h4>Rooftop Fire Burst</h4><p>A dynamic aerial movement paired with a large fiery burst.</p></div>
+              </article>
+            </div>
+          </details>
+        </section>
       </section>
       <section id="services" class="section dark-panel" aria-labelledby="hire-heading">
         <h2 id="hire-heading">Work with Terry</h2>
