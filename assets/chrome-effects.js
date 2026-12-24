@@ -152,17 +152,17 @@
     cover.addEventListener('blur',settle);
   }
 
-  // One-shot perimeter trace, with a chrome/blue gradient and a brief leading spark.
+  // Slow chrome perimeter traces replay when a project re-enters the viewport.
   if(!motion.matches && 'IntersectionObserver' in window){
     const ns='http://www.w3.org/2000/svg';
     const make=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
-    const cards=[...document.querySelectorAll('#forest-frenzy .spotlight-card, #projects .app-project, #projects .handshake-highlights-grid .card, #projects .grid > .card')];
+    const cards=[...document.querySelectorAll('#forest-frenzy .spotlight-card, #projects .app-project, #projects .handshake-highlights-grid .card, #projects .grid > .card, #vfx-lab .vfx-feature, #vfx-lab .vfx-card')];
     const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries) if(entry.isIntersecting){
-        entry.target.classList.add('is-traced');
-        observer.unobserve(entry.target);
+      for(const entry of entries) {
+        if (!entry.isIntersecting) entry.target.classList.remove('is-traced');
+        else if (entry.intersectionRatio >= .16 && !motion.matches) entry.target.classList.add('is-traced');
       }
-    },{threshold:.2,rootMargin:'0px 0px -24px 0px'});
+    },{threshold:[0,.16]});
     cards.forEach((card,i)=>{
       const svg=make('svg',{'class':'project-trace','aria-hidden':'true','focusable':'false'});
       const defs=make('defs');
@@ -171,14 +171,17 @@
       defs.append(gradient);svg.append(defs);
       const line=make('rect',{'class':'circuit-line',pathLength:'100',stroke:'url(#project-chrome-'+i+')'});
       const spark=make('rect',{'class':'circuit-spark',pathLength:'100',stroke:'#e9fcff'});
-      svg.append(line,spark);
+      const trail=make('rect',{'class':'circuit-trail',pathLength:'100',stroke:'#3aa9ff'});
+      const echo=make('rect',{'class':'circuit-echo',pathLength:'100',stroke:'#b5eaff'});
+      svg.append(line,trail,echo,spark);
+      card.style.setProperty('--trace-delay',(i%3)*120+'ms');
       card.classList.add('project-circuit');
       card.append(svg);
       function fit(){
         const width=Math.max(8,card.clientWidth-2),height=Math.max(8,card.clientHeight-2);
         const radius=parseFloat(getComputedStyle(card).borderTopLeftRadius)||12;
         svg.setAttribute('viewBox','0 0 '+width+' '+height);
-        for(const rect of [line,spark]){
+        for(const rect of [line,trail,echo,spark]){
           rect.setAttribute('x','1.5');rect.setAttribute('y','1.5');
           rect.setAttribute('width',Math.max(1,width-3));rect.setAttribute('height',Math.max(1,height-3));
           rect.setAttribute('rx',Math.max(3,radius-2));

@@ -17,3 +17,5 @@
 @media (prefers-reduced-motion: reduce) {
   .book-particle-canvas { display: none; }
 }
+/* The forming canvas may overflow, but the cover slot never grows or shifts. */
+#publications .book-card > a.particle-forming { min-height: 0; }

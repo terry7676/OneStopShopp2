@@ -42,17 +42,34 @@
     transform: none;
   }
 }
-.project-circuit { position: relative; isolation: isolate; }
+.project-circuit { position: relative; isolation: isolate; --trace-time: 3.65s; }
 .project-trace { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); pointer-events: none; z-index: 3; overflow: visible; }
 .project-trace rect { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; stroke-dasharray: 100; stroke-dashoffset: 100; }
-.project-trace .circuit-line { transition: stroke-dashoffset 1.3s cubic-bezier(.28,.68,.25,1), opacity .22s ease; filter: drop-shadow(0 0 3px #43a9ff); }
-.project-circuit.is-traced .circuit-line { stroke-dashoffset: 0; opacity: .68; }
+.project-trace .circuit-line { filter: drop-shadow(0 0 3px #43a9ff); }
+.project-circuit.is-traced .circuit-line {
+  stroke-dashoffset: 0; opacity: .68;
+  transition: stroke-dashoffset var(--trace-time) linear var(--trace-delay,0ms), opacity .38s ease var(--trace-delay,0ms);
+}
 .project-circuit.is-traced:hover .circuit-line { opacity: 1; filter: drop-shadow(0 0 5px #63caff); }
-.project-trace .circuit-spark { stroke-dasharray: 8 92; filter: drop-shadow(0 0 5px #68dfff); stroke-width: 2.8; }
-.project-circuit.is-traced .circuit-spark { animation: circuit-spark 1.30s cubic-bezier(.28,.68,.25,1) both; }
+.project-trace .circuit-trail { stroke-dasharray: 18 82; stroke-width: 4; filter: drop-shadow(0 0 7px #2b92ff); }
+.project-trace .circuit-echo { stroke-dasharray: 3 97; stroke-width: 2.2; filter: drop-shadow(0 0 4px #8edbff); }
+.project-trace .circuit-spark { stroke-dasharray: 5 95; filter: drop-shadow(0 0 6px #a1efff); stroke-width: 3; }
+.project-circuit.is-traced .circuit-trail { animation: circuit-trail var(--trace-time) linear var(--trace-delay,0ms) both; }
+.project-circuit.is-traced .circuit-echo { animation: circuit-echo var(--trace-time) linear var(--trace-delay,0ms) both; }
+.project-circuit.is-traced .circuit-spark { animation: circuit-spark var(--trace-time) linear var(--trace-delay,0ms) both; }
+@keyframes circuit-trail {
+  0% { stroke-dashoffset: 118; opacity: 0; }
+  9%, 88% { opacity: .7; }
+  100% { stroke-dashoffset: 4; opacity: 0; }
+}
+@keyframes circuit-echo {
+  0% { stroke-dashoffset: 112; opacity: 0; }
+  8%, 88% { opacity: .93; }
+  100% { stroke-dashoffset: 7; opacity: 0; }
+}
 @keyframes circuit-spark {
-  0% { stroke-dashoffset: 108; opacity: 0; }
-  10%, 82% { opacity: 1; }
+  0% { stroke-dashoffset: 105; opacity: 0; }
+  6%, 94% { opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

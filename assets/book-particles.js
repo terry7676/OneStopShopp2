@@ -13,13 +13,15 @@
   function finish(host, sweep = true) {
     const state = states.get(host);
     if (!state) return;
-    states.delete(host);
-    observer.unobserve(host);
+    state.phase = 'shown';
     cancelAnimationFrame(state.frame || 0);
     clearTimeout(state.timeout);
     if (state.loaded) state.img.removeEventListener('load', state.loaded);
     if (state.failed) state.img.removeEventListener('error', state.failed);
     state.canvas?.remove();
+    state.canvas = null;
+    state.frame = 0;
+    state.loaded = state.failed = null;
     host.classList.remove('particle-pending', 'particle-forming');
     state.img.style.removeProperty('opacity');
     if (sweep && !motion.matches && host.classList.contains('book-cover-shine')) {
@@ -30,16 +32,30 @@
     }
   }
 
+  // Re-arm only after the entire cover has left the viewport, not while
+  // the visitor nudges the page within the same row.
+  function arm(host) {
+    const state = states.get(host);
+    if (!state || motion.matches || document.hidden) return;
+    if (state.phase !== 'armed') finish(host, false);
+    state.phase = 'armed';
+    host.classList.remove('book-cover-swept');
+    host.classList.add('particle-pending');
+  }
+
   function begin(host) {
     const state = states.get(host);
-    if (!state || state.started) return;
-    state.started = true;
+    if (!state || state.phase !== 'armed' || !state.inView) return;
+    state.phase = 'forming';
     const img = state.img;
     if (!img.complete || !img.naturalWidth) {
       if (img.complete) { finish(host, false); return; }
-      state.started = false;
-      // Lazy-loaded artwork is allowed to finish normally; never leave a blank cover.
-      state.loaded = () => { if (states.has(host)) begin(host); };
+      state.loaded = () => {
+        if (state.phase === 'forming' && state.inView) {
+          state.phase = 'armed';
+          begin(host);
+        }
+      };
       state.failed = () => finish(host, false);
       img.addEventListener('load', state.loaded, { once: true });
       img.addEventListener('error', state.failed, { once: true });
@@ -73,8 +89,8 @@
       });
       const ctx = canvas.getContext('2d');
       const sampling = document.createElement('canvas');
-      const columns = Math.max(12, Math.min(28, Math.round(width / 7)));
-      const rows = Math.max(16, Math.min(38, Math.round(height / 7)));
+      const columns = Math.max(18, Math.min(38, Math.round(width / 5.3)));
+      const rows = Math.max(22, Math.min(51, Math.round(height / 5.3)));
       sampling.width = columns;
       sampling.height = rows;
       const sample = sampling.getContext('2d', { willReadFrequently: true });
@@ -99,16 +115,24 @@
             spark: Math.random() < .12, bend: (Math.random() - .5) * 54, delay: (y / rows * .13 + Math.random() * .14) });
         }
       }
+      canvas.dataset.particleCount = String(particles.length);
       host.append(canvas);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const duration = 1400;
       const offset = (state.index % 4) * 55;
-      let startedAt;
+      let startedAt, lastPaint = -Infinity;
       function render(now) {
-        if (!states.has(host)) return;
+        if (state.phase !== 'forming' || state.canvas !== canvas) return;
         if (startedAt === undefined) startedAt = now;
         const elapsed = now - startedAt - offset;
         const progress = clamp(elapsed / duration);
+        // Fine particles are cheap individually, but cap redraws to 30fps
+        // when several books are entering together.
+        if (progress < 1 && now - lastPaint < 32) {
+          state.frame = requestAnimationFrame(render);
+          return;
+        }
+        lastPaint = now;
         ctx.clearRect(0, 0, w, h);
         const solid = clamp((progress - .72) / .28);
         img.style.opacity = String(solid * solid);
@@ -117,9 +141,9 @@
           const eased = 1 - Math.pow(1 - p, 3);
           const cx = mix(part.sx, part.tx, eased) + Math.sin(p * Math.PI) * part.bend;
           const cy = mix(part.sy, part.ty, eased) - Math.sin(p * Math.PI) * part.bend * .55;
-          const shape = clamp((p - .38) / .62);
-          const sizeX = mix(part.spark ? 3.4 : 2.3, cellW + .45, shape);
-          const sizeY = mix(part.spark ? 3.4 : 2.3, cellH + .45, shape);
+          const shape = clamp((p - .48) / .52);
+          const sizeX = mix(part.spark ? 2.2 : 1.35, cellW + .2, shape);
+          const sizeY = mix(part.spark ? 2.2 : 1.35, cellH + .2, shape);
           ctx.globalAlpha = (1 - solid) * mix(.82, 1, p);
           ctx.fillStyle = p < .48 ? (part.spark ? '#e2f4ff' : part.glint) : part.color;
           if (p < .43) {
@@ -132,7 +156,7 @@
           // A sparse glimmer keeps the early particles luminous without strobing.
           if (p < .35 && part.spark) {
             ctx.globalAlpha *= .16;
-            ctx.fillRect(cx - 3, cy - 3, 6, 6);
+            ctx.fillRect(cx - 2, cy - 2, 4, 4);
           }
         }
         ctx.globalAlpha = 1;
@@ -149,23 +173,38 @@
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < .18) continue;
-      observer.unobserve(entry.target);
-      begin(entry.target);
+      const state = states.get(entry.target);
+      if (!state) continue;
+      state.inView = entry.isIntersecting;
+      if (motion.matches || document.hidden) continue;
+      if (!entry.isIntersecting) {
+        arm(entry.target);
+      } else if (entry.intersectionRatio >= .10) {
+        begin(entry.target);
+      }
     }
-  }, { threshold: .18, rootMargin: '0px 0px -24px 0px' });
+  }, { threshold: [0, .10] });
 
   hosts.forEach((host, index) => {
     const img = host.querySelector('img');
-    states.set(host, { img, index, started: false });
+    states.set(host, { img, index, phase: 'armed', inView: false });
     host.classList.add('particle-pending');
     observer.observe(host);
-    host.addEventListener('focusin', () => finish(host, false), { once: true });
+    host.addEventListener('focusin', () => finish(host, false));
   });
   const cancelAll = () => [...states.keys()].forEach(host => finish(host, false));
-  motion.addEventListener?.('change', () => { if (motion.matches) cancelAll(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAll(); });
+  const rearmOffscreen = () => {
+    for (const [host, state] of states) {
+      const r=host.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= innerHeight) arm(host);
+    }
+  };
+  motion.addEventListener?.('change', () => { if (motion.matches) cancelAll(); else rearmOffscreen(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAll();
+    else if (!motion.matches) rearmOffscreen();
+  });
   window.addEventListener('resize', () => {
-    for (const [host, state] of states) if (state.started) finish(host, false);
+    for (const [host, state] of states) if (state.phase === 'forming') finish(host, false);
   }, { passive: true });
 })();
